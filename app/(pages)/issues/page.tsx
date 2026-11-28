@@ -75,7 +75,7 @@ const IssuesPage = async ({ searchParams }: Props) => {
               let nextOrder = "asc";
               if (isActive && validOrder === "asc") {
                 //This block only going to run when isActive is true
-                nextOrder = "desc";
+                nextOrder = "desc"; 
               }
 
               return (
