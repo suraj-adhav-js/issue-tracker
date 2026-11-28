@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { PiUserCircleDashedLight } from "react-icons/pi";
 import toast, { Toaster } from "react-hot-toast";
+import { getInitials } from "@/app/lib/utils";
 
 const SelectUser = ({ issue }: { issue: Issue }) => {
   const {
@@ -18,15 +19,6 @@ const SelectUser = ({ issue }: { issue: Issue }) => {
     staleTime: 60 * 1000,
     retry: 3,
   });
-
-  const generateInitial = (user: string = "??") => {
-    return user
-      ?.split(" ")
-      .slice(0, 2)
-      .map((word) => word[0])
-      .join("")
-      .toUpperCase();
-  };
 
   if (isLoading)
     return (
@@ -77,7 +69,7 @@ const SelectUser = ({ issue }: { issue: Issue }) => {
                           src={user.image!}
                           size="1"
                           radius="full"
-                          fallback={generateInitial(user.name!)}
+                          fallback={getInitials(user.name!)}
                           className=" border border-gray-300"
                         ></Avatar>
                         <span className="capitalize">{user.name}</span>

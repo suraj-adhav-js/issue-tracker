@@ -16,6 +16,8 @@ import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 import { PiSignOutBold } from "react-icons/pi";
 import Skeleton from "./Skeleton";
+import { getInitials } from "@/app/lib/utils";
+
 
 const NavBar = () => {
   return (
@@ -79,7 +81,7 @@ const AuthStatus = () => {
   const { status, data: session } = useSession();
 
   if (status === "loading") {
-    return <Skeleton width="4rem"  />;
+    return <Skeleton width="4rem" />;
   }
 
   if (status === "unauthenticated") {
@@ -93,12 +95,14 @@ const AuthStatus = () => {
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
-        <Avatar
-          size={"2"}
-          radius="full"
-          src={session?.user?.image!}
-          fallback="?"
-        />
+        <div>
+          <Avatar
+            size={"2"}
+            radius="full"
+            src={session?.user?.image!}
+            fallback={getInitials(session?.user?.name!)}
+          />
+        </div>
       </DropdownMenu.Trigger>
       <DropdownMenu.Content>
         <Flex gap="3" align="center" className="p-2  ">
@@ -106,7 +110,7 @@ const AuthStatus = () => {
             size="3"
             src={session?.user?.image!}
             radius="full"
-            fallback="T"
+            fallback={getInitials(session?.user?.name!)}
           />
           <Box>
             <Text as="div" size="2" weight="bold">

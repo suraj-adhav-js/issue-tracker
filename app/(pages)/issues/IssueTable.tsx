@@ -1,7 +1,7 @@
 import { StatusBedge } from "@/app/components";
 import { Issue, Status } from "@/app/generated/prisma/client";
 import { Table } from "@radix-ui/themes";
-import Link from "next/link";
+import {Link} from "@/app/components";
 import { FaArrowUpLong } from "react-icons/fa6";
 
 interface Props {
@@ -40,7 +40,6 @@ const IssueTable = ({ issues, status, orderBy, validOrder }: Props) => {
                       order: nextOrder,
                     },
                   }}
-                  className=""
                 >
                   {column.label}
                   <FaArrowUpLong
