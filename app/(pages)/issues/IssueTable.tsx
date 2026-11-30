@@ -1,7 +1,6 @@
-import { StatusBedge } from "@/app/components";
+import { StatusBedge, Link } from "@/app/components";
 import { Issue, Status } from "@/app/generated/prisma/client";
 import { Table } from "@radix-ui/themes";
-import {Link} from "@/app/components";
 import { FaArrowUpLong } from "react-icons/fa6";
 
 interface Props {
@@ -15,21 +14,18 @@ const IssueTable = ({ issues, status, orderBy, validOrder }: Props) => {
   return (
     <Table.Root variant="surface">
       <Table.Header>
-        <Table.Row className="md:flex">
+        <Table.Row>
           {columns.map((column) => {
-            //checking active column
+            // checking active column
             const isActive = column.value === orderBy;
 
-            //If col url has asc converting to desc vice versa
-            let nextOrder = "asc";
-            if (isActive && validOrder === "asc") {
-              //This block only going to run when isActive is true
-              nextOrder = "desc";
-            }
+            // if the url has asc, switch to desc and vice versa
+            const nextOrder = isActive && validOrder === "asc" ? "desc" : "asc";
 
             return (
               <Table.ColumnHeaderCell
                 key={column.value}
+                justify={column.justify}
                 className={column.className}
               >
                 <Link
@@ -43,7 +39,7 @@ const IssueTable = ({ issues, status, orderBy, validOrder }: Props) => {
                 >
                   {column.label}
                   <FaArrowUpLong
-                    className={`inline-block mb-1 transition-all duration-100 ease-in-out ${
+                    className={`inline-block mb-1 ml-1 transition-all duration-100 ease-in-out ${
                       isActive
                         ? "opacity-100 translate-y-0"
                         : "opacity-0 translate-y-1"
@@ -55,41 +51,57 @@ const IssueTable = ({ issues, status, orderBy, validOrder }: Props) => {
           })}
         </Table.Row>
       </Table.Header>
+
       <Table.Body>
-        {issues.map((issue) => {
-          return (
-            <Table.Row key={issue.id} className="md:flex">
-              <Table.RowHeaderCell className="md:flex-1">
-                <Link href={`/issues/${issue.id}`}>{issue.title}</Link>
-                <div className="md:hidden">
-                  <StatusBedge status={issue.status} />
-                </div>
-              </Table.RowHeaderCell>
-              <Table.Cell className="hidden md:table-cell md:flex-none md:min-w-32.5 text-center">
+        {issues.map((issue) => (
+          <Table.Row key={issue.id}>
+            <Table.RowHeaderCell>
+              <Link href={`/issues/${issue.id}`}>{issue.title}</Link>
+              {/* badge under the title on mobile only */}
+              <div className="md:hidden mt-1">
                 <StatusBedge status={issue.status} />
-              </Table.Cell>
-              <Table.Cell className="hidden md:table-cell md:flex-none">
-                {issue.createdAt.toDateString()}
-              </Table.Cell>
-            </Table.Row>
-          );
-        })}
+              </div>
+            </Table.RowHeaderCell>
+
+            <Table.Cell
+              justify="center"
+              className="hidden md:table-cell whitespace-nowrap"
+            >
+              <StatusBedge status={issue.status} />
+            </Table.Cell>
+
+            <Table.Cell
+              justify="end"
+              className="hidden md:table-cell whitespace-nowrap"
+            >
+              {issue.createdAt.toDateString()}
+            </Table.Cell>
+          </Table.Row>
+        ))}
       </Table.Body>
     </Table.Root>
   );
 };
 
-const columns = [
-  { label: "Issue Name", value: "title", className: "md:flex-1 " },
+const columns: {
+  label: string;
+  value: keyof Issue;
+  justify: "start" | "center" | "end";
+  className?: string;
+}[] = [
+  // takes all the leftover space, pushing the other two columns to the right
+  { label: "Issue Name", value: "title", justify: "start", className: "w-full" },
   {
     label: "Status",
     value: "status",
-    className: "hidden md:table-cell md:flex-none md:min-w-32.5 text-center",
+    justify: "center",
+    className: "hidden md:table-cell whitespace-nowrap",
   },
   {
     label: "Created At",
     value: "createdAt",
-    className: "hidden md:table-cell md:flex-none md:min-w-32.5 text-center",
+    justify: "end",
+    className: "hidden md:table-cell whitespace-nowrap",
   },
 ];
 
