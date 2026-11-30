@@ -55,8 +55,12 @@ const IssueTable = ({ issues, status, orderBy, validOrder }: Props) => {
       <Table.Body>
         {issues.map((issue) => (
           <Table.Row key={issue.id}>
-            <Table.RowHeaderCell>
-              <Link href={`/issues/${issue.id}`}>{issue.title}</Link>
+            {/* max-w-0 lets the cell shrink, so truncate can kick in */}
+            <Table.RowHeaderCell className="max-w-0">
+              <div className="truncate" title={issue.title}>
+                <Link href={`/issues/${issue.id}`}>{issue.title}</Link>
+              </div>
+
               {/* badge under the title on mobile only */}
               <div className="md:hidden mt-1">
                 <StatusBedge status={issue.status} />
@@ -90,7 +94,12 @@ const columns: {
   className?: string;
 }[] = [
   // takes all the leftover space, pushing the other two columns to the right
-  { label: "Issue Name", value: "title", justify: "start", className: "w-full" },
+  {
+    label: "Issue Name",
+    value: "title",
+    justify: "start",
+    className: "w-full",
+  },
   {
     label: "Status",
     value: "status",
