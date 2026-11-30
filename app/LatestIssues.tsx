@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { FaUserCircle } from "react-icons/fa";
 import { Link, StatusBedge } from "./components";
 import IssueBlockQuote from "./components/IssueBlockQuote";
+
 const LatestIssues = async () => {
   await connection();
   const issues = await prisma.issue.findMany({

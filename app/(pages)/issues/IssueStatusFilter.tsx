@@ -14,10 +14,11 @@ const statuses: { label: string; value?: Status }[] = [
 const IssueStatusFilter = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
+
   return (
     <Flex direction="column" minWidth="200px">
       <Select.Root
-        defaultValue={searchParams.get("status") || ""}
+        value={searchParams.get("status") || ""}
         onValueChange={(status) => {
           const params = new URLSearchParams();
            
