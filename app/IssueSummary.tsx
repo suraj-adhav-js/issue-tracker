@@ -16,17 +16,17 @@ const IssueSummary = ({ open, closed, inProgress }: Props) => {
     status: Status;
     color: string;
   }[] = [
-    { label: "Open", value: open, status: "OPEN", color: "#ce2c31" },
+    { label: "Open", value: open, status: "OPEN", color: "text-[#ce2c31]" },
     {
       label: "In Progress",
       value: inProgress,
       status: "IN_PROGRESS",
-      color: "#6e56cf",
+      color: "text-[#6e56cf]",
     },
-    { label: "Closed", value: closed, status: "CLOSED", color: "#218358" },
+    { label: "Closed", value: closed, status: "CLOSED", color: "text-[#218358]" },
   ];
 
-  return (
+  return (  
     <div className="flex border border-gray-300 rounded-lg [&>div:last-child]:border-none">
       {items.map((item) => {
         return (
@@ -35,7 +35,7 @@ const IssueSummary = ({ open, closed, inProgress }: Props) => {
             className="flex-1 py-3 pl-4 border-r border-gray-300 hover:bg-[#fff5f5]"
           >
             <Link href={`/issues?status=${item.status}`} className="flex gap-3">
-              <span className={`text-4xl text-[${item.color}]`}>
+              <span className={`text-4xl ${item.color}`}>
                 {item.value}
               </span>
               <span className="flex flex-col">

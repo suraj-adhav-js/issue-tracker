@@ -39,8 +39,9 @@ const LatestIssues = async () => {
                       <Avatar
                         radius="full"
                         className="border border-gray-300"
-                        src={issue.assignedToUser.image!}
-                        fallback={getInitials(issue.assignedToUser.name!)}
+                        src={issue.assignedToUser.image ?? undefined}
+                        referrerPolicy="no-referrer"
+                        fallback={getInitials(issue.assignedToUser.name ?? "" )}
                       />
                     ) : (
                       <FaUserCircle

@@ -87,7 +87,7 @@ const IssueForm = ({ issue }: Props) => {
       <ErrorMessage>{errors.description?.message}</ErrorMessage>
 
       <Button type="submit" disabled={isSubmitting}>
-        Submit {isSubmitting && <Spinner size={"1"}></Spinner>}
+        {issue ? "Update Issue" : "Create Issue"} {isSubmitting && <Spinner size={"1"}></Spinner>}
       </Button>
     </form>
   );

@@ -69,10 +69,11 @@ const SelectUser = ({ issue }: { issue: Issue }) => {
                     <Select.Item key={user.id} value={user.id}>
                       <div className="flex items-center gap-2">
                         <Avatar
-                          src={user.image!}
+                          src={user.image ?? undefined }
                           size="1"
                           radius="full"
-                          fallback={getInitials(user.name!)}
+                          referrerPolicy="no-referrer"
+                          fallback={getInitials(user.name ?? "")}
                           className=" border border-gray-300"
                         ></Avatar>
                         <span className="capitalize">{user.name}</span>

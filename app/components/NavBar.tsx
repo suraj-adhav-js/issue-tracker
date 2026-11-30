@@ -99,8 +99,9 @@ const AuthStatus = () => {
           <Avatar
             size={"2"}
             radius="full"
-            src={session?.user?.image!}
-            fallback={getInitials(session?.user?.name!)}
+            referrerPolicy="no-referrer"
+            src={session?.user?.image ?? undefined}
+            fallback={getInitials(session?.user?.name ?? "")}
           />
         </div>
       </DropdownMenu.Trigger>
@@ -108,9 +109,10 @@ const AuthStatus = () => {
         <Flex gap="3" align="center" className="p-2  ">
           <Avatar
             size="3"
-            src={session?.user?.image!}
+            src={session?.user?.image ?? undefined}
+            referrerPolicy="no-referrer"
             radius="full"
-            fallback={getInitials(session?.user?.name!)}
+            fallback={getInitials(session?.user?.name ?? "")}
           />
           <Box>
             <Text as="div" size="2" weight="bold">
