@@ -9,7 +9,7 @@ const LatestIssues = async () => {
   await connection();
   const issues = await prisma.issue.findMany({
     orderBy: { createdAt: "desc" },
-    take: 5,
+    take: 6,
     include: {
       assignedToUser: true,
     },

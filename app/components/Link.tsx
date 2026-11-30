@@ -9,12 +9,13 @@ type NextLinkProps = ComponentProps<typeof NextLink>;
 interface Props {
   href: NextLinkProps["href"];
   children: ReactNode;
+  className?: string
 }
 
-const Link = ({ href, children }: Props) => {
+const Link = ({ href, children, className }: Props) => {
   return (
     <RedixLink asChild  underline="hover">
-      <NextLink href={href} style={{ textTransform: "capitalize" }}>
+      <NextLink className={className} href={href} style={{ textTransform: "capitalize" }}>
         {children}
       </NextLink>
     </RedixLink>
