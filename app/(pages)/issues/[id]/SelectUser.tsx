@@ -20,6 +20,8 @@ const SelectUser = ({ issue }: { issue: Issue }) => {
     retry: 3,
   });
 
+  console.log(users)
+
   if (isLoading)
     return (
       <Card size="3">
@@ -37,6 +39,7 @@ const SelectUser = ({ issue }: { issue: Issue }) => {
           <Select.Root
             defaultValue={issue.assignedToUserId || " "}
             onValueChange={async (user) => {
+              user = user.trim();
               try {
                 await axios.patch("/api/issues/" + issue.id, {
                   assignedToUserId: user || null,

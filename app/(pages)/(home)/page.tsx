@@ -30,15 +30,7 @@ export default async function Home() {
       </div>
 
       <div className="flex-4/10">
-        <Suspense
-          fallback={
-            <div className="flex justify-center items-center">
-              <Spinner />
-            </div>
-          }
-        >
-          <LatestIssues />
-        </Suspense>
+        <LatestIssues />
       </div>
     </div>
   );
