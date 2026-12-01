@@ -17,6 +17,7 @@ import { Suspense } from "react";
 import { PiSignOutBold } from "react-icons/pi";
 import Skeleton from "./Skeleton";
 import { getInitials } from "@/app/lib/utils";
+import { HiOutlineMenuAlt3 } from "react-icons/hi";
 
 const NavBar = () => {
   return (
@@ -89,9 +90,45 @@ const AuthStatus = () => {
 
   if (status === "unauthenticated") {
     return (
-      <Button className="" onClick={() => signIn()}>
-        Sign In
-      </Button>
+      <>
+        <Button className="hidden! md:block!" onClick={() => signIn()}>
+          {/*sign button for pc*/}
+          Sign In
+        </Button>
+        <div className="md:hidden">
+          {/*hambarger menu for mobile*/}
+          <DropdownMenu.Root>
+            <DropdownMenu.Trigger>
+              <Button>
+                <HiOutlineMenuAlt3 className="font-bold text-lg" />
+              </Button>
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Content
+              align="end"
+              side="bottom"
+              sideOffset={8}
+              className="min-w-50!"
+            >
+              <div className="py-1 pl-3">Menu</div>
+              <span className="block w-full h-0.75 border-b border-gray-300 mb-2"></span>
+              <div className="md:hidden!">
+                {" "}
+                {/*hidding nav links from dropdown in pc version*/}
+                <div className="pl-3">
+                  <Suspense fallback={<LinkList currentPath={null} />}>
+                    <NavLinks />
+                  </Suspense>
+                </div>
+                <span className="block w-full h-0.75 border-b border-gray-300 mb-2"></span>
+              </div>
+
+              <Button className="" onClick={() => signIn()}>
+                Sign In
+              </Button>
+            </DropdownMenu.Content>
+          </DropdownMenu.Root>
+        </div>
+      </>
     );
   }
 
@@ -127,16 +164,15 @@ const AuthStatus = () => {
           </Box>
         </Flex>
         <span className="block w-full h-0.75 border-b border-gray-300 mb-2"></span>
-        <div className="md:hidden!">                                                   {/*hidding nav links from dropdown in pc version*/}
+        <div className="md:hidden!">
+          {/*hidding nav links from dropdown in pc version*/}
           <div className="pl-3">
             <Suspense fallback={<LinkList currentPath={null} />}>
-            <NavLinks />
-          </Suspense>
+              <NavLinks />
+            </Suspense>
           </div>
-        <span className="block w-full h-0.75 border-b border-gray-300 mb-2"></span>
-
+          <span className="block w-full h-0.75 border-b border-gray-300 mb-2"></span>
         </div>
-        
 
         <DropdownMenu.Item>
           <Link
