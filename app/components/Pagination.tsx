@@ -31,47 +31,39 @@ const Pagination = ({ itemCount, pageSize, currentPage }: Props) => {
       <div className="flex justify-end mt-5">
         <div className="flex gap-2 items-center">
           <Button
+            size={{ initial: "1", md: "2" }}
             variant="outline"
             disabled={currentPage === 1}
             onClick={() => changePage(1)}
           >
-            <MdOutlineKeyboardDoubleArrowLeft
-              size={"20px"}
-              className="text-gray-700"
-            />
+            <MdOutlineKeyboardDoubleArrowLeft className="text-gray-700 md:text-lg" />
           </Button>
           <Button
+            size={{ initial: "1", md: "2" }}
             variant="outline"
             disabled={currentPage === 1}
             onClick={() => changePage(currentPage - 1)}
           >
-            <MdOutlineKeyboardArrowLeft
-              size={"20px"}
-              className="text-gray-700"
-            />
+            <MdOutlineKeyboardArrowLeft className="text-gray-700 md:text-lg" />
           </Button>
-          <span className="text-gray-700 ">
+          <span className="text-gray-700 text-xs md:text-base ">
             Page {currentPage} of {totalPage}{" "}
           </span>
           <Button
+            size={{ initial: "1", md: "2" }}
             variant="outline"
             disabled={currentPage === totalPage}
             onClick={() => changePage(currentPage + 1)}
           >
-            <MdOutlineKeyboardArrowRight
-              size={"20px"}
-              className="text-gray-700"
-            />
+            <MdOutlineKeyboardArrowRight className="text-gray-700 md:text-lg" />
           </Button>
           <Button
+            size={{ initial: "1", md: "2" }}
             variant="outline"
             disabled={currentPage === totalPage}
             onClick={() => changePage(totalPage)}
           >
-            <MdOutlineKeyboardDoubleArrowRight
-              size={"20px"}
-              className="text-gray-700"
-            />
+            <MdOutlineKeyboardDoubleArrowRight className="text-gray-700 md:text-lg" />
           </Button>
         </div>
       </div>

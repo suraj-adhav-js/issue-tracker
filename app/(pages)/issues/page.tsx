@@ -28,7 +28,7 @@ const IssuesPage = async ({ searchParams }: Props) => {
     ? { [orderBy as keyof Issue]: validOrder }
     : undefined;
 
-  const pageSize = 10;
+  const pageSize = 9;
   const curretPage = Number(page) || 1;
   const where = { status: validStatus };
 
@@ -47,11 +47,13 @@ const IssuesPage = async ({ searchParams }: Props) => {
     <>
       <IssueActions />
       <IssueTable issues={issues} orderBy={orderBy} validOrder={validOrder} status={status}/>
-      <Pagination
-        currentPage={curretPage}
-        pageSize={pageSize}
-        itemCount={itemCount}
-      />
+      <div className="flex justify-center md:justify-end">
+        <Pagination
+          currentPage={curretPage}
+          pageSize={pageSize}
+          itemCount={itemCount}
+        />
+      </div>
     </>
   );
 };

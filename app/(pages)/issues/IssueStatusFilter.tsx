@@ -16,7 +16,7 @@ const IssueStatusFilter = () => {
   const searchParams = useSearchParams();
 
   return (
-    <Flex direction="column" minWidth="200px">
+    <Flex direction="column" minWidth={{ initial:"120px", md: "200px" }}>
       <Select.Root
         value={searchParams.get("status") || ""}
         onValueChange={(status) => {

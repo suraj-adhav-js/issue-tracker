@@ -23,7 +23,7 @@ export default async function Home() {
   });
 
   return (
-    <div className="flex gap-13">
+    <div className="flex flex-col md:flex-row gap-13">
       <div className="flex-6/10 flex flex-col gap-5">
         <IssueSummary open={open} closed={closed} inProgress={inProgress} />
         <IssueChart open={open} closed={closed} inProgress={inProgress} />

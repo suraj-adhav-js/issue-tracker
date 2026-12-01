@@ -1,7 +1,7 @@
 "use client";
 import { ErrorMessage } from "@/app/components";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button, Callout, Spinner, TextField } from "@radix-ui/themes";
+import { Box, Button, Callout, Spinner, TextField } from "@radix-ui/themes";
 import axios from "axios";
 import "easymde/dist/easymde.min.css";
 import dynamic from "next/dynamic";
@@ -44,21 +44,20 @@ const IssueForm = ({ issue }: Props) => {
     try {
       setServerError("");
       if (issue) {
-        await axios.patch("/api/issues/" + issue.id, data)
+        await axios.patch("/api/issues/" + issue.id, data);
         router.push(`/issues/${issue.id}`);
         router.refresh();
-      }
-      else await axios.post("/api/issues", data);
+      } else await axios.post("/api/issues", data);
     } catch (err) {
       setServerError("Something went wrong. Please try again.");
-      throw err;  
+      throw err;
     }
   });
 
   useEffect(() => {
     if (isSubmitSuccessful && issue === undefined) {
       reset();
-    }  
+    }
   }, [isSubmitSuccessful, issue, reset]);
 
   return (
@@ -86,9 +85,12 @@ const IssueForm = ({ issue }: Props) => {
       />
       <ErrorMessage>{errors.description?.message}</ErrorMessage>
 
-      <Button type="submit" disabled={isSubmitting}>
-        {issue ? "Update Issue" : "Create Issue"} {isSubmitting && <Spinner size={"1"}></Spinner>}
-      </Button>
+      <Box className="mt-5 md:mt-0 flex! justify-end md:justify-start">
+        <Button type="submit" disabled={isSubmitting}>
+          {issue ? "Update Issue" : "Create Issue"}{" "}
+          {isSubmitting && <Spinner size={"1"}></Spinner>}
+        </Button>
+      </Box>
     </form>
   );
 };
