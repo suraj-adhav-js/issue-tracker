@@ -18,7 +18,6 @@ import { PiSignOutBold } from "react-icons/pi";
 import Skeleton from "./Skeleton";
 import { getInitials } from "@/app/lib/utils";
 
-
 const NavBar = () => {
   return (
     <nav className="border-b border-gray-200 mb-10">
@@ -36,9 +35,13 @@ const NavBar = () => {
           </Link>
 
           <div className="flex justify-around gap-6 text-sm md:text-lg">
-            <Suspense fallback={<LinkList currentPath={null} />}>
-              <NavLinks />
-            </Suspense>
+            <div className="hidden md:block">
+              {" "}
+              {/* Hiding nav links on mobile */}
+              <Suspense fallback={<LinkList currentPath={null} />}>
+                <NavLinks />
+              </Suspense>
+            </div>
             <AuthStatus />
           </div>
         </Flex>
@@ -58,7 +61,7 @@ const LinkList = ({ currentPath }: { currentPath?: string | null }) => {
     { label: "Issues", href: "/issues" },
   ];
   return (
-    <ul className="flex gap-7">
+    <ul className="flex flex-col md:flex-row gap-1 md:gap-7 my-1.5 md:my-0">
       {links.map((link) => {
         return (
           <li key={link.label}>
@@ -124,6 +127,16 @@ const AuthStatus = () => {
           </Box>
         </Flex>
         <span className="block w-full h-0.75 border-b border-gray-300 mb-2"></span>
+        <div className="md:hidden!">                                                   {/*hidding nav links from dropdown in pc version*/}
+          <div className="pl-3">
+            <Suspense fallback={<LinkList currentPath={null} />}>
+            <NavLinks />
+          </Suspense>
+          </div>
+        <span className="block w-full h-0.75 border-b border-gray-300 mb-2"></span>
+
+        </div>
+        
 
         <DropdownMenu.Item>
           <Link
