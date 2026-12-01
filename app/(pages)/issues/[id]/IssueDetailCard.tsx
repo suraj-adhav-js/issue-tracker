@@ -3,16 +3,14 @@ import { Issue } from "@/app/generated/prisma/client";
 import { Button, Card } from "@radix-ui/themes";
 import Link from "next/link";
 import DeleteIssueButton from "./DeleteIssueButton";
-import { useSession } from "next-auth/react";
-import authOptions from "@/app/auth/authOptions";
-import { getServerSession } from "next-auth";
+import {  Session } from "next-auth";
 
-interface Props {
+interface Props{ 
   issue: Issue;
+  session: Session | null;
 }
 
-const IssueDetailCard = async ({ issue }: Props) => {
-  const session = await getServerSession(authOptions);
+const IssueDetailCard = async ({ issue, session }: Props) => {
   return (
     <Card size="3">
       <h3>Details</h3>

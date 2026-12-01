@@ -4,6 +4,8 @@ import IssueDetail from "./IssueDetail";
 import IssueDetailCard from "./IssueDetailCard";
 import { connection } from "next/server";
 import SelectUser from "./SelectUser";
+import { getServerSession } from "next-auth";
+import authOptions from "@/app/auth/authOptions";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -11,6 +13,7 @@ interface Props {
 
 const IssueDetailPage = async ({ params }: Props) => {
   await connection();
+  const session = await getServerSession(authOptions);
   const { id } = await params;
 
   if (Number.isNaN(Number(id))) notFound();
@@ -27,8 +30,8 @@ const IssueDetailPage = async ({ params }: Props) => {
           <IssueDetail issue={issue} />
         </div>
         <div className="flex-3/10 flex flex-col gap-3">
-          <IssueDetailCard issue={issue} />
-          <SelectUser issue={issue}/>
+          <IssueDetailCard session={session} issue={issue} />
+          {session && <SelectUser issue={issue} />}
         </div>
       </article>
     </div>
