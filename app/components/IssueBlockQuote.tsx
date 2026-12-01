@@ -10,11 +10,11 @@ interface Props {
 
 const statusMap: Record<
   Status,
-  { label: string; color: "red" | "orange" | "green" }
+  { label: string; color: "red" | "orange" | "blue" }
 > = {
   OPEN: { label: "Open", color: "red" },
   IN_PROGRESS: { label: "In Progress", color: "orange" },
-  CLOSED: { label: "Closed", color: "green" },
+  CLOSED: { label: "Closed", color: "blue" },
 };
 
 const IssueBlockQuote = ({ status, className, children }: Props) => {

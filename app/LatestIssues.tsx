@@ -17,7 +17,7 @@ const LatestIssues = async () => {
   });
   return (
     <Card>
-      <Heading size="4" mb="3" ml="3">
+      <Heading size="4" mb="3" ml="3" className="text-gray-800!">
         Latest Issues
       </Heading>
       <Table.Root>
@@ -37,6 +37,7 @@ const LatestIssues = async () => {
                   <Flex height={"100%"} justify={"center"} align={"center"}>
                     {issue.assignedToUser ? (
                       <Avatar
+                      size="4"
                         radius="full"
                         className="border border-gray-300"
                         src={issue.assignedToUser.image ?? undefined}
@@ -46,7 +47,7 @@ const LatestIssues = async () => {
                     ) : (
                       <FaUserCircle
                         className="w-full text-gray-300"
-                        size="2.2rem"
+                        size="2.8rem"
                       />
                     )}
                   </Flex>

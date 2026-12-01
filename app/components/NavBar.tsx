@@ -105,7 +105,7 @@ const AuthStatus = () => {
           />
         </div>
       </DropdownMenu.Trigger>
-      <DropdownMenu.Content>
+      <DropdownMenu.Content align="end" side="bottom" sideOffset={8}>
         <Flex gap="3" align="center" className="p-2  ">
           <Avatar
             size="3"

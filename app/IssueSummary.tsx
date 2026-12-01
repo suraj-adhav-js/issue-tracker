@@ -16,14 +16,14 @@ const IssueSummary = ({ open, closed, inProgress }: Props) => {
     status: Status;
     color: string;
   }[] = [
-    { label: "Open", value: open, status: "OPEN", color: "text-[#ce2c31]" },
+    { label: "Open", value: open, status: "OPEN", color: "text-red-600" },
     {
       label: "In Progress",
       value: inProgress,
       status: "IN_PROGRESS",
-      color: "text-[#6e56cf]",
+      color: "text-orange-600",
     },
-    { label: "Closed", value: closed, status: "CLOSED", color: "text-[#218358]" },
+    { label: "Closed", value: closed, status: "CLOSED", color: "text-blue-600" },
   ];
 
   return (  
