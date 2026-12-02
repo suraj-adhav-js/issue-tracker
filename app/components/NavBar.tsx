@@ -58,7 +58,7 @@ const NavLinks = () => {
 
 const LinkList = ({ currentPath }: { currentPath?: string | null }) => {
   const links = [
-    { label: "Dashboard", href: "/dashboard" },
+    { label: "Dashboard", href: "/" },
     { label: "Issues", href: "/issues" },
   ];
   return (

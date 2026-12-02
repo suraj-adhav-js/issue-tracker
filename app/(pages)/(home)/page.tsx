@@ -6,6 +6,7 @@ import IssueSummary from "../../IssueSummary";
 import prisma from "@/prisma/client";
 import { connection } from "next/server";
 import IssueChart from "../../IssueChart";
+import { Metadata } from "next";
 interface Props {
   searchParams: Promise<{ page: string }>;
 }
@@ -35,3 +36,9 @@ export default async function Home() {
     </div>
   );
 }
+
+export const metadata: Metadata = {
+  title: "Dashboard",
+  description:
+    "Keep better track of your project issues. Issue Tracker is a web application that helps teams manage their project issues easily and smoothly.",
+};

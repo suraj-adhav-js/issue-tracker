@@ -20,8 +20,6 @@ const SelectUser = ({ issue }: { issue: Issue }) => {
     retry: 3,
   });
 
-  console.log(users)
-
   if (isLoading)
     return (
       <Card size="3">

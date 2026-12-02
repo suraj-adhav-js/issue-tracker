@@ -6,6 +6,9 @@ import { connection } from "next/server";
 import SelectUser from "./SelectUser";
 import { getServerSession } from "next-auth";
 import authOptions from "@/app/auth/authOptions";
+import { Metadata } from "next";
+import { cache } from "react";
+
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -18,11 +21,10 @@ const IssueDetailPage = async ({ params }: Props) => {
 
   if (Number.isNaN(Number(id))) notFound();
 
-  const issue = await prisma.issue.findUnique({
-    where: { id: Number(id) },
-  });
+  const issue = await getIssue(Number(id));
 
   if (!issue) notFound();
+
   return (
     <div>
       <article className="flex flex-col md:flex-row gap-8">
@@ -39,3 +41,21 @@ const IssueDetailPage = async ({ params }: Props) => {
 };
 
 export default IssueDetailPage;
+
+const getIssue = cache((id: number) =>{
+  return prisma.issue.findUnique({ where: { id } })
+});
+
+export const generateMetadata = async ({ params }: Props): Promise<Metadata> => {
+  const { id } = await params;
+
+  if (Number.isNaN(Number(id))) notFound();
+
+  const issue = await getIssue(Number(id));
+
+  return {
+    title: issue?.title,
+    description: issue?.description.slice(0, 160),
+  };
+};
+

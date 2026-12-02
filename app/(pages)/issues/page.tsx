@@ -5,6 +5,7 @@ import prisma from "@/prisma/client";
 import { connection } from "next/server";
 import IssueActions from "./IssueActions";
 import IssueTable, { columnNames } from "./IssueTable";
+import { Metadata } from "next";
 
 interface Props {
   searchParams: Promise<{
@@ -59,3 +60,8 @@ const IssuesPage = async ({ searchParams }: Props) => {
 };
 
 export default IssuesPage;
+
+export const metadata:Metadata = {
+  title: "Issues",
+  description: "Browse, filter, and manage all issues in your project."
+}
