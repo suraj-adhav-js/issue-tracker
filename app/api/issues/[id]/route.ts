@@ -3,6 +3,7 @@ import { issueSchema, patchIssueSchema } from "@/app/validationSchema";
 import prisma from "@/prisma/client";
 import { error } from "console";
 import { getServerSession } from "next-auth";
+import { revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import z from "zod";
 
@@ -48,6 +49,7 @@ export async function PATCH(request: NextRequest, { params }: Props) {
     },
   });
 
+  revalidateTag(`issue-${id}`, { expire: 0 });
   return NextResponse.json(updatedIssue);
 }
 
@@ -69,5 +71,6 @@ export async function DELETE(request: NextRequest, { params }: Props) {
     where: { id: Number(id) },
   });
 
+  revalidateTag(`issue-${id}`, { expire: 0 });
   return NextResponse.json({});
 }
