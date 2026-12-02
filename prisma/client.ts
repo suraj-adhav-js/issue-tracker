@@ -12,6 +12,8 @@ function createPrismaClient() {
     password: decodeURIComponent(url.password),
     database: url.pathname.slice(1),
     connectionLimit: 5,
+    ssl: url.searchParams.get("sslaccept") === "strict" ? true : undefined,
+    connectTimeout: 10000,
   });
   return new PrismaClient({ adapter });
 }
@@ -20,4 +22,3 @@ const prisma = globalForPrisma.prisma ?? createPrismaClient();
 export default prisma;
 
 if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
-  

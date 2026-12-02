@@ -32,6 +32,7 @@ const NavBar = () => {
               src={issues_tracker}
               alt="issues tracker logo"
               className="max-w-50 py-2"
+              loading="eager"
             ></Image>
           </Link>
 
