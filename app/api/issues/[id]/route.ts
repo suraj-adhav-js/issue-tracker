@@ -30,7 +30,7 @@ export async function PATCH(request: NextRequest, { params }: Props) {
 
   if (!issue) return NextResponse.json("Issue invalid", { status: 404 });
 
-  const { title, description, assignedToUserId } = body;
+  const { title, description, assignedToUserId, status } = body;
   if (assignedToUserId) {
     const user = await prisma.user.findUnique({
       where: { id: assignedToUserId },
@@ -46,6 +46,7 @@ export async function PATCH(request: NextRequest, { params }: Props) {
       title,
       description,
       assignedToUserId,
+      status
     },
   });
 

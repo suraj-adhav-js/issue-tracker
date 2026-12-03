@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { Status } from "./generated/prisma/enums";
 
 export const issueSchema = z.object({
   title: z
@@ -31,5 +32,6 @@ export const patchIssueSchema = z.object({
     .min(1, "AssignedId is required.")
     .max(255)
     .optional()
-    .nullable()
+    .nullable(),
+  status: z.enum(Status, { error: "Invalid Status" }).optional(),
 });

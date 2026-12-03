@@ -1,13 +1,10 @@
 import prisma from "@/prisma/client";
 import { notFound } from "next/navigation";
 import IssueDetail from "./IssueDetail";
-import IssueDetailCard from "./IssueDetailCard";
-import SelectUser from "./SelectUser";
-import { getServerSession } from "next-auth";
-import authOptions from "@/app/auth/authOptions";
 import { cacheTag, cacheLife } from "next/cache";
 import { connection } from "next/server";
 import { Metadata } from "next";
+import IssueDetailAside from "./IssueDetailAside";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -17,7 +14,6 @@ const IssueDetailPage = async ({ params }: Props) => {
   // Session depends on cookies, so it stays OUTSIDE the cached function.
   // This is the dynamic part that loading.tsx covers.
   await connection();
-  const session = await getServerSession(authOptions);
   const { id } = await params;
 
   if (Number.isNaN(Number(id))) notFound();
@@ -33,8 +29,7 @@ const IssueDetailPage = async ({ params }: Props) => {
           <IssueDetail issue={issue} />
         </div>
         <div className="flex-3/10 flex flex-col gap-3">
-          <IssueDetailCard session={session} issue={issue} />
-          {session && <SelectUser issue={issue} />}
+          <IssueDetailAside issue={issue}/>
         </div>
       </article>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 import { Skeleton } from "@/app/components";
-import { Issue, User } from "@/app/generated/prisma/client";
+import { Issue, Status, User } from "@/app/generated/prisma/client";
 import { Avatar, Card, Flex, Select } from "@radix-ui/themes";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
@@ -8,7 +8,12 @@ import { PiUserCircleDashedLight } from "react-icons/pi";
 import toast, { Toaster } from "react-hot-toast";
 import { getInitials } from "@/app/lib/utils";
 
-const SelectUser = ({ issue }: { issue: Issue }) => {
+interface Props{
+  issue: Issue,
+  onChangeIssueStatus: (status:Status)=>void
+}
+
+const SelectUser = ({ issue, onChangeIssueStatus }: Props) => {
   const {
     data: users,
     error,
@@ -38,11 +43,16 @@ const SelectUser = ({ issue }: { issue: Issue }) => {
             defaultValue={issue.assignedToUserId || " "}
             onValueChange={async (user) => {
               user = user.trim();
+              const storedIssueStatus = issue.status;
+              const condition = user ? "IN_PROGRESS" : "OPEN"
               try {
+                onChangeIssueStatus(condition)
                 await axios.patch("/api/issues/" + issue.id, {
                   assignedToUserId: user || null,
+                  status: condition
                 });
               } catch (err) {
+                onChangeIssueStatus(storedIssueStatus)
                 toast.error("Change could not be save");
               }
             }}
