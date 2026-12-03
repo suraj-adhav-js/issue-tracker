@@ -7,9 +7,9 @@ import { Suspense } from "react";
 
 const IssueActions = () => {
   return (
-    <div className="flex justify-between mb-3">
-      <h1 className="text-2xl md:text-3xl">Issues</h1>
-      <div className="flex gap-2">
+    <div className="flex flex-col gap-5 md:flex-row justify-between mb-3">
+      <h1 className="text-3xl md:text-3xl">Issues</h1>
+      <div className="flex justify-between gap-2">
         <Suspense
           fallback={
             <Select.Root>
@@ -19,10 +19,10 @@ const IssueActions = () => {
         >
           <IssueStatusFilter />
         </Suspense>
-        <div className="hidden md:block">
+        <div>
           <Button asChild>
             <span className="gap-1!">
-              <MdAdd fontWeight="800" fontSize={18} className="pr-[-10px]" />
+              <MdAdd fontWeight="800" className="text-base lg:text-lg pr-[-10px]" />
               <Link href="/issues/new">Add issue</Link>
             </span>
           </Button>
