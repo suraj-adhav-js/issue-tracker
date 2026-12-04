@@ -20,7 +20,6 @@ const CloseIssueCard = ({
   onChangeIssueStatus,
   issueStatus,
 }: Props) => {
-  console.log(issueStatus);
   const isClosed = issueStatus === "CLOSED" ? true : false;
   const [isSubmitting, setSubmitting] = useState(false);
   const storingState = issueStatus;

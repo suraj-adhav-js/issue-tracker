@@ -59,7 +59,6 @@ export async function DELETE(request: NextRequest, { params }: Props) {
   if (!sesssion) return NextResponse.json({}, { status: 401 });
 
   const { id } = await params;
-  console.log("debug", id);
 
   const issue = await prisma.issue.findUnique({
     where: { id: Number(id) },

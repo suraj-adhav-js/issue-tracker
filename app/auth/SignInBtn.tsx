@@ -8,7 +8,6 @@ import { useSearchParams } from "next/navigation";
 
 const SignInBtn = () => {
   const callBackUrl = useSearchParams().get("callbackUrl") ?? "/";
-  console.log(callBackUrl);
   return (
     <Button
       variant="outline"
