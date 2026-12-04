@@ -4,6 +4,7 @@ import IssueDetailCard from "./IssueDetailCard";
 import { Issue, Status } from "@/app/generated/prisma/client";
 import SelectUser from "./SelectUser";
 import { useState } from "react";
+import MarkClosed from "./MarkClosed";
 
 interface Props {
   issue: Issue;
@@ -12,13 +13,22 @@ interface Props {
 const IssueDetailAside = ({ issue }: Props) => {
   const session = useSession();
   const [issueStatus, setIssueStatus] = useState<Status>(issue.status);
-const handleIssueStatus = (status:Status)=>{
+  const handleIssueStatus = (status: Status) => {
     setIssueStatus(status);
-}
+  };
   return (
     <>
-      <IssueDetailCard session={session.data} issueStatus={issueStatus} issue={issue} />
-      {session && <SelectUser issue={issue} onChangeIssueStatus={handleIssueStatus}/>}
+      <IssueDetailCard
+        session={session.data}
+        issueStatus={issueStatus}
+        issue={issue}
+      />
+      {session.status === 'authenticated' && (<div>
+
+        <SelectUser issue={issue} onChangeIssueStatus={handleIssueStatus} /><br/>
+        <MarkClosed issueId={issue.id} issueStatus={issueStatus} onChangeIssueStatus={handleIssueStatus}/>
+      </div>
+      )}
     </>
   );
 };
