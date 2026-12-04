@@ -35,7 +35,7 @@ const IssuesPage = async ({ searchParams }: Props) => {
 
   const issues = await prisma.issue.findMany({
     where,
-    orderBy: validOrderBy,
+    orderBy: validOrderBy || { createdAt: "desc" },
     skip: (curretPage - 1) * pageSize,
     take: pageSize,
   });
@@ -47,7 +47,12 @@ const IssuesPage = async ({ searchParams }: Props) => {
   return (
     <>
       <IssueActions />
-      <IssueTable issues={issues} orderBy={orderBy} validOrder={validOrder} status={status}/>
+      <IssueTable
+        issues={issues}
+        orderBy={orderBy}
+        validOrder={validOrder}
+        status={status}
+      />
       <div className="flex justify-center md:justify-end">
         <Pagination
           currentPage={curretPage}
@@ -61,7 +66,7 @@ const IssuesPage = async ({ searchParams }: Props) => {
 
 export default IssuesPage;
 
-export const metadata:Metadata = {
+export const metadata: Metadata = {
   title: "Issues",
-  description: "Browse, filter, and manage all issues in your project."
-}
+  description: "Browse, filter, and manage all issues in your project.",
+};
